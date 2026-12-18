@@ -1,25 +1,21 @@
 \documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[russian]{babel}
 \usepackage{amssymb}
 \usepackage{amsmath}
-\usepackage{mathrsfs}
-\usepackage{esvect}
 \usepackage[left=2cm, right=2cm, top=2cm, bottom=2cm,
     bindingoffset=0cm]{geometry}
 \usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue,
     pdfborder={0 0 0}]{hyperref}
-\usepackage{enumitem}
 
-\hypersetup{frenchlinks=true}
+\hypersetup{frenchlinks=true,pdflang=en}
 
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Лемма}
-\newtheorem{proposition}[theorem]{Предложение}
-\newtheorem{remark}[theorem]{Замечание}
-\newtheorem{corollary}[theorem]{Следствие}
-\newtheorem{definition}[theorem]{Определение}
-\newtheorem{example}[theorem]{Пример}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 
 \newenvironment{proof}{\par $\triangleleft$}{$\triangleright$}
 
@@ -29,205 +25,206 @@
 
 \begin{center}
 
-    \Large \textbf{Преобразования систем координат}\\[0.5cm]
-    \small {Немеш Н. Т.}\\[0.5cm]
+    \Large \textbf{Transformations Between Coordinate Frames}\\[0.5cm]
+    \small {Norbert T. Nemesh}
 
 \end{center}
-\date{March 2022}
 
 
-\section{Системы координат и трансформы}
+\section{Coordinate frames and transformations}
 
-В этой заметке обсудим преобразования между системами координат. Мы будем использовать только
-трехмерное пространство $\mathbb{R}^3$. Строго говоря, мы рассматриваем $\mathbb{R}^3$
-как аффинное пространство.
+These notes describe how to express the same point or vector in different coordinate frames.
+We regard $\mathbb{R}^3$ as an affine space: subtracting two points gives a vector, but a
+point does not define a position vector until an origin is chosen.
 
 \begin{definition}
-    Система координат $A$ -- это выделенная точка в пространстве $O_A\in\mathbb{R}^3$
-    называемая началом координат и некоторый ортонормированный базис $\mathcal{B}_A$
-    с началом в точке $O_A$. Обозначение: $A=(O_A, \mathcal{B}_A)$.
+    A coordinate frame $A$ consists of a point $O_A\in\mathbb{R}^3$, called the origin,
+    and an ordered orthonormal basis $\mathcal{B}_A$ of the vector space of displacements.
+    We write $A=(O_A,\mathcal{B}_A)$.
 \end{definition}
 
 \begin{remark}
-    В определении выше мы намеренно ограничились
-    ортонормированными базисами, потому что другие нам не понадобятся.
+    We use right-handed orthonormal bases throughout, so the linear part of each frame
+    transformation is a rotation. With opposite-handed bases, it would still be orthogonal,
+    but its determinant would be $-1$. The composition and inverse formulas would still hold.
 \end{remark}
 
 \begin{definition}
-    Пусть $A=(O_A,\mathcal{B}_A)$ и $B=(O_B,\mathcal{B}_B)$ -- две системы координат.
-    Пусть $Q_A^B$ -- матрица перехода из базиса $\mathcal{B}_B$ в базис $\mathcal{B}_A$,
-    пусть $p_A^B$ -- координаты точки $\vv{p}:=\vv{O_BO_A}$ в базисе $\mathcal{B}_B$.
-    Тогда трасформом из $A$ в $B$ называется преобразование
-    $$
-        T_A^B:\mathbb{R}^3\to\mathbb{R}^3: x^A \mapsto Q_A^B x^A + p_A^B,
-    $$
-    где $Q_A^B$ -- матрица вращения размера $3\times 3$ и $p_A^B$ -- трехмерный вектор. 
-    Обозначение: $T_A^B=(Q_A^B,p_A^B)$.
+    Let $A=(O_A,\mathcal{B}_A)$ and $B=(O_B,\mathcal{B}_B)$ be two coordinate frames.
+    The columns of the rotation matrix $Q_A^B$ are the axes of $\mathcal{B}_A$ expressed
+    in $\mathcal{B}_B$. The translation vector $p_A^B$ is the coordinate column of
+    $\overrightarrow{{O_B}{O_A}}$ in $\mathcal{B}_B$, that is, the coordinates of the origin of $A$ in $B$.
+    The transformation from $A$ to $B$ is
+    \[
+        T_A^B\colon\mathbb{R}^3\to\mathbb{R}^3,\qquad x^A\mapsto Q_A^B x^A + p_A^B,
+    \]
+    where $x^A$ is the coordinate column of a point in frame $A$.
+    We write $T_A^B=(Q_A^B,p_A^B)$.
 \end{definition}
 
 \begin{remark}
-    Трансформы позволяют найти координаты вектора в одной системе координат
-    по координатам вектора в другой системе коодинат. Действительно, если $T_A^B$ -- трансформ из
-    системы координат $A$ в систему координат $B$, а $\vv{x}$ -- произвольный вектор в $\mathbb{R}^3$,
-    то
-    $$
-        x^B=T_A^B(x^A)
-    $$
-    При этом, чтобы задать трансформ из $A$ в $B$ надо знать матрицу перехода из $B$ в $A$.
+    For a point $X$, the coordinate columns of $\overrightarrow{{O_A}X}$ and $\overrightarrow{{O_B}X}$ in their
+    respective bases satisfy
+    \[
+        x^B=T_A^B(x^A).
+    \]
+    This follows from $\overrightarrow{{O_B}X}=\overrightarrow{{O_B}{O_A}}+\overrightarrow{{O_A}X}$. A free vector, such as a
+    displacement, has no origin to translate. If $v^A$ and $v^B$ are the coordinate
+    columns of the same vector, then $v^B=Q_A^B v^A$. In particular, when subtracting
+    the coordinates of two points, their common translation term cancels.
 \end{remark}
 
 \begin{proposition}
-    Пусть $A$, $B$ и $C$ -- три системы координат и нам даны
-    трансформ $T_A^B=(Q_A^B,p_A^B)$ из $A$ и $B$ и трансформ $T_B^C=(Q_B^C,p_B^C)$ из $B$ в $C$.
-    Тогда, трансформ из $A$ в $C$ дается формулой
-    $$
-        T_A^C=(Q_A^C, p_A^C)=(Q_B^C Q_A^B, p_B^C+Q_B^C p_A^B)
-    $$
+    Let $A$, $B$, and $C$ be three coordinate frames. Given the transformations
+    $T_A^B=(Q_A^B,p_A^B)$ from $A$ to $B$ and $T_B^C=(Q_B^C,p_B^C)$ from $B$ to $C$,
+    the transformation from $A$ to $C$ is
+    \[
+        T_A^C=(Q_A^C,p_A^C)=(Q_B^C Q_A^B,\ p_B^C+Q_B^C p_A^B).
+    \]
 \end{proposition}
 \begin{proof}
-    Пусть $\vv{x}\in\mathbb{R}^3$ -- произвольный вектор. Тогда c одной стороны
-    $$
-        T_A^C(x^A)=Q_A^C x^A+p_A^C
-    $$
-    и с другой
-    $$
-        T_A^C(x^A)=T_B^C(T_A^B(x^A))
-    $$
-    Находим
-    $$
-        T_A^C(x^A)=T_B^C(T_A^B(x^A))
-            =T_B^C(Q_A^B x^A+p_A^B)
-            =Q_B^C(Q_A^B x^A+p_A^B)+p_B^C
-            =Q_B^C Q_A^B x^A + Q_B^C p_A^B + p_B^C
-    $$
-    Поскольку равенство
-    $$
-        T_A^C(x^A)=Q_A^C x^A+p_A^C=Q_B^C Q_A^B x^A + Q_B^C p_A^B + p_B^C
-    $$
-    верно для любого $\vv{x}\in\mathbb{R}^3$, то
-    $$
-        Q_A^C=Q_B^C Q_A^B, \quad\quad p_A^C=p_B^C+Q_B^C p_A^B
-    $$
+    For an arbitrary point with coordinates $x^A$ in $A$, expressing the point first in
+    $B$ and then in $C$ gives
+    \[
+        \begin{aligned}
+            T_A^C(x^A)&=T_B^C(T_A^B(x^A))
+                =T_B^C(Q_A^B x^A+p_A^B)\\
+                &=Q_B^C(Q_A^B x^A+p_A^B)+p_B^C\\
+                &=Q_B^C Q_A^B x^A + Q_B^C p_A^B + p_B^C.
+        \end{aligned}
+    \]
+    Setting $x^A=0$ identifies the translation term. Subtracting that term identifies
+    the linear part, because the resulting equality holds for all $x^A$:
+    \[
+        Q_A^C=Q_B^C Q_A^B,\qquad p_A^C=p_B^C+Q_B^C p_A^B.
+    \]
 \end{proof}
 
 \begin{corollary}
-    Пусть $A$ и $B$ -- две системы координат и $T_A^B$ -- трансформ из $A$ в $B$.
-    Тогда трансформ из $B$ в $A$ имеет вид
-    $$
-        T_B^A=((Q_A^B)^T,-Q_A^B p_A^B)
-    $$
+    Let $A$ and $B$ be two coordinate frames and let $T_A^B$ be the transformation from
+    $A$ to $B$. The transformation from $B$ to $A$ is
+    \[
+        T_B^A=\bigl({(Q_A^B)}^T,\ -{(Q_A^B)}^T p_A^B\bigr).
+    \]
 \end{corollary}
 \begin{proof}
-    Полагая, $C=A$ в предыдущем предложении
-    получим, что
-    $$
-        Q_A^A=Q_B^A Q_A^B, \quad\quad p_A^A=p_B^A+Q_B^A p_A^B
-    $$
-    Поскольку $Q_A^A=E$, $p_A^A=0$, то
-    $$
-        Q_B^A=(Q_A^B)^{-1}=(Q_A^B)^T \quad \quad p_B^A=-Q_B^A p_A^B
-    $$
+    Taking $C=A$ in the preceding proposition gives
+    \[
+        Q_A^A=Q_B^A Q_A^B,\qquad p_A^A=p_B^A+Q_B^A p_A^B.
+    \]
+    Since $Q_A^A=E$, where $E$ is the identity matrix, and $p_A^A=0$, we obtain
+    \[
+        Q_B^A={(Q_A^B)}^{-1}={(Q_A^B)}^T,\qquad p_B^A=-Q_B^A p_A^B.
+    \]
 \end{proof}
 
+\begin{example}
+    Suppose the axes of $A$ are obtained by rotating the axes of $B$ through $90^\circ$
+    about the positive third axis of $B$, in the right-hand sense, and the origin of $A$
+    has coordinates $(1,2,0)$ in $B$. Then
+    \[
+        Q_A^B=\begin{bmatrix}
+            0 & -1 & 0 \\
+            1 &  0 & 0 \\
+            0 &  0 & 1
+        \end{bmatrix},\qquad
+        p_A^B=\begin{bmatrix}1 \\ 2 \\ 0\end{bmatrix}.
+    \]
+    A point with coordinates $(1,0,0)$ in $A$ has coordinates $(1,3,0)$ in $B$.
+    A displacement with the same components in $A$ has components $(0,1,0)$ in $B$.
+    The inverse translation is
+    \[
+        p_B^A=-{(Q_A^B)}^T p_A^B=\begin{bmatrix}-2 \\ 1 \\ 0\end{bmatrix},
+    \]
+    not just the negative of $p_A^B$. The negated displacement must be expressed in $A$.
+\end{example}
 
-\section{Справочные материалы}
+
+\section{Reference material}
 
 \begin{definition}
-    Базис $\mathcal{B}$ это упорядоченный набор из трех линейно независимых векторов
-    $\vv{e}_1, \vv{e}_2, \vv{e}_3$.
-    Обозначение $\mathcal{B}=(\vv{e}_1, \vv{e}_2, \vv{e}_3)$.
+    A basis $\mathcal{B}$ is an ordered triple of linearly independent vectors
+    $\overrightarrow{e}_1$, $\overrightarrow{e}_2$, and $\overrightarrow{e}_3$.
+    We write $\mathcal{B}=(\overrightarrow{e}_1,\overrightarrow{e}_2,\overrightarrow{e}_3)$.
 \end{definition}
 
 \begin{definition}
-    Базис назваются ортонормированным если все его векторы имеют длину 1
-    и попарно перпендикулярны.
+    A basis is orthonormal if its vectors have unit length and are pairwise perpendicular.
 \end{definition}
 
 \begin{remark}
-    Основное свойство базиса -- любой вектор $\vv{x}\in\mathbb{R}^3$ может быть однозначно
-    представлен в виде линейной комбинации
-    $$
-    \vv{x}=x_1 \vv{e_1}+x_2 \vv{e_2} + x_3 \vv{e_3}.
-    $$
-    Упорядоченная тройка чисел $(x_1,x_2,x_3)$ назвается координатами вектора $\vv{x}$
-    в базисе $\mathcal{B}$. Обозначение:
-    $$
-        x^A:=\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix}
-    $$
+    Every vector $\overrightarrow{x}\in\mathbb{R}^3$ has a unique expansion in the basis $\mathcal{B}_A$:
+    \[
+        \overrightarrow{x}=x_1\overrightarrow{e}_1+x_2\overrightarrow{e}_2+x_3\overrightarrow{e}_3.
+    \]
+    The coefficients form the coordinate column of $\overrightarrow{x}$ in $\mathcal{B}_A$:
+    \[
+        x^A=\begin{bmatrix}x_1 \\ x_2 \\ x_3\end{bmatrix}.
+    \]
 \end{remark}
 
 \begin{definition}
-    Пусть $\mathcal{B}_A$ и $\mathcal{B}_B$ -- два базиса. Матрицей перехода от
-    базиса $\mathcal{B}_A$ к $\mathcal{B}_B$ называется матрица в которой по столбцам выписаны
-    координаты векторов базиса $\mathcal{B}_B$ в базисе $\mathcal{B}_A$. Будем обозначать такую
-    матрицу через $C_B^A$.
+    Let $\mathcal{B}_A$ and $\mathcal{B}_B$ be arbitrary bases. The columns of the
+    coordinate conversion matrix $C_B^A$ are the coordinates of the vectors of
+    $\mathcal{B}_B$ in $\mathcal{B}_A$.
+    Its lower index denotes the input basis, and its upper index denotes the output basis.
 \end{definition}
 
 \begin{example}
-    Пусть базис $\mathcal{B}_A=(\vv{a}_1,\vv{a}_2,\vv{a}_3)$ состоит из
-    единичных векторов направленных вдоль координатных осей $X$, $Y$, $Z$. Тогда
-    $$
-        a_1^A=\begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix},
-        a_2^A=\begin{bmatrix}0 \\ 1 \\ 0\end{bmatrix},
-        a_3^A=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix},
-    $$
-    Пусть базис $\mathcal{B}_B=(\vv{b}_1,\vv{b}_2,\vv{b}_3)$ получен из базиса $\mathcal{B}_A$
-    поворотом вокруг оси $Z$ на угол
-    $\alpha$ против часовой стрелки. Тогда
-    $$
-        b_1^A=\begin{bmatrix}\cos\alpha \\ \sin\alpha \\ 0\end{bmatrix},
-        b_2^A=\begin{bmatrix}-\sin\alpha \\ \cos\alpha \\ 0\end{bmatrix},
-        b_3^A=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}
-    $$
-    Как следствие, матрица перехода $C_B^A$ будет
-    $$
+    Let $\mathcal{B}_A=(\overrightarrow{a}_1,\overrightarrow{a}_2,\overrightarrow{a}_3)$ be the standard Cartesian basis,
+    with its vectors pointing along the positive $X$, $Y$, and $Z$ axes. Thus
+    \[
+        a_1^A=\begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix},\quad
+        a_2^A=\begin{bmatrix}0 \\ 1 \\ 0\end{bmatrix},\quad
+        a_3^A=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}.
+    \]
+    Let $\mathcal{B}_B=(\overrightarrow{b}_1,\overrightarrow{b}_2,\overrightarrow{b}_3)$ be obtained from $\mathcal{B}_A$
+    by rotating through an angle $\alpha$ in the right-hand sense about the positive $Z$ axis.
+    Then
+    \[
+        b_1^A=\begin{bmatrix}\cos\alpha \\ \sin\alpha \\ 0\end{bmatrix},\quad
+        b_2^A=\begin{bmatrix}-\sin\alpha \\ \cos\alpha \\ 0\end{bmatrix},\quad
+        b_3^A=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}.
+    \]
+    Putting these columns together gives
+    \[
         C_B^A=\begin{bmatrix}
             \cos\alpha & -\sin\alpha & 0 \\
-            \sin\alpha & \cos\alpha  & 0 \\
-            0          & 0           & 1
-        \end{bmatrix}
-    $$
+            \sin\alpha &  \cos\alpha & 0 \\
+            0          &  0          & 1
+        \end{bmatrix}.
+    \]
 \end{example}
 
 \begin{remark}
-    С помощью матрицы перехода можно находить координаты вектора в разных базисах. Пусть
-    $\mathcal{B}_A$, $\mathcal{B}_B$ -- два базиса и $\vv{x}\in\mathbb{R}^3$ -- произвольный
-    вектор. Тогда,
-    $$
-        x^A=C_B^A x^B
-    $$
+    The matrix $C_B^A$ takes the coordinates of a fixed vector in $\mathcal{B}_B$ to
+    its coordinates in $\mathcal{B}_A$:
+    \[
+        x^A=C_B^A x^B.
+    \]
+    Indeed, multiplying by $C_B^A$ forms the same linear combination of its columns
+    as the expansion of the vector in $\mathcal{B}_B$. Rotating the axes and changing
+    the coordinates of a fixed vector are different operations: in the example, the
+    reverse conversion from $A$ to $B$ uses the inverse matrix.
 \end{remark}
 
 \begin{remark}
-    Если базисы $\mathcal{B}_A$ и $\mathcal{B}_B$ ортонормированы, то чтобы акцентировать
-    на этом внимание для матрицы перехода $C_B^A$ мы будем использовать обозначение
-    $$
-        Q_B^A:=C_B^A
-    $$
+    When both bases are orthonormal, their coordinate conversion matrix is denoted by
+    $Q_B^A$. Its columns are orthonormal, so
+    \[
+        {(Q_B^A)}^T Q_B^A=Q_B^A{(Q_B^A)}^T=E.
+    \]
+    In particular, the inverse of an orthogonal matrix is its transpose:
+    \[
+        Q_A^B={(Q_B^A)}^{-1}={(Q_B^A)}^T.
+    \]
+    Taking determinants in ${(Q_B^A)}^T Q_B^A=E$ gives $\det(Q_B^A)=\pm 1$.
 \end{remark}
 
 \begin{remark}
-    Матрицы перехода $Q$ между ортонормированными базисами обладают свойством
-    $$
-        Q^T Q=Q Q^T=E
-    $$
-    Такие матрицы называются ортогональными. Если $Q$ ортогональная матрица, то $Q^T$ тоже ортогональная.
-    У ортогональных матриц легко находить обратную
-    $$
-        Q^{-1}=Q^T
-    $$
-    Более того $\det(Q)=\pm 1$.
+    Every orthogonal matrix preserves the inner product. It preserves orientation
+    if and only if its determinant is $1$. In three dimensions, the orthogonal
+    matrices of determinant $1$ are exactly the matrices of rotations fixing
+    the origin, including the identity.
 \end{remark}
-
-\begin{remark}
-    Всякое ортональное преобразование сохраняет скалярное произведение. Ортогональные матрицы
-    с определителем равным 1 вдобавок к этому сохраняют ориентацию пространства.
-    Любое вращение трехмерного пространства и только оно задается ортогональной
-    матрицей с определителем 1.
-\end{remark}
-
-\begin{definition}
-    Ортогональные матрицы с определителем 1 мы будем обозначать буквой $R$ и будем
-    называть их матрицами вращения.
-\end{definition}
 \end{document}
